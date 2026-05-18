@@ -16,8 +16,8 @@ export default async function HomePage() {
   const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
 
   return (
-    <div className="home">
-      <div className="content">
+    <div className="flex flex-col justify-between items-center h-screen p-11 max-w-5xl mx-auto overflow-hidden">
+      <div className="flex flex-col items-center justify-center grow">
         <picture>
           <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/main/packages/ui/src/assets/payload-favicon.svg" />
           <Image
@@ -27,11 +27,11 @@ export default async function HomePage() {
             width={65}
           />
         </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
-        <div className="links">
+        {!user && <h1 className="text-center">Welcome to your new project.</h1>}
+        {user && <h1 className="text-center">Welcome back, {user.email}</h1>}
+        <div className="flex items-center gap-3 [&>a]:no-underline [&>a]:px-2 [&>a]:py-1 [&>a]:rounded">
           <a
-            className="admin"
+            className="text-black bg-white border border-black"
             href={payloadConfig.routes.admin}
             rel="noopener noreferrer"
             target="_blank"
@@ -39,7 +39,7 @@ export default async function HomePage() {
             Go to admin panel
           </a>
           <a
-            className="docs"
+            className="text-white bg-black border border-white"
             href="https://payloadcms.com/docs"
             rel="noopener noreferrer"
             target="_blank"
@@ -48,9 +48,9 @@ export default async function HomePage() {
           </a>
         </div>
       </div>
-      <div className="footer">
+      <div className="flex items-center gap-2 [&>p]:m-0">
         <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
+        <a className="no-underline px-2 bg-gray-700 rounded" href={fileURL}>
           <code>app/(frontend)/page.tsx</code>
         </a>
       </div>
