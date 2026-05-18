@@ -5,7 +5,6 @@ import React from 'react'
 import { fileURLToPath } from 'url'
 
 import config from '@/payload.config'
-import './styles.css'
 
 export default async function HomePage() {
   const headers = await getHeaders()
@@ -16,8 +15,8 @@ export default async function HomePage() {
   const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
 
   return (
-    <div className="flex flex-col justify-between items-center h-screen p-11 max-w-5xl mx-auto overflow-hidden">
-      <div className="flex flex-col items-center justify-center grow">
+    <div className="mx-auto flex h-screen max-w-5xl flex-col items-center justify-between overflow-hidden p-11">
+      <div className="flex grow flex-col items-center justify-center">
         <picture>
           <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/main/packages/ui/src/assets/payload-favicon.svg" />
           <Image
@@ -29,9 +28,9 @@ export default async function HomePage() {
         </picture>
         {!user && <h1 className="text-center">Welcome to your new project.</h1>}
         {user && <h1 className="text-center">Welcome back, {user.email}</h1>}
-        <div className="flex items-center gap-3 [&>a]:no-underline [&>a]:px-2 [&>a]:py-1 [&>a]:rounded">
+        <div className="flex items-center gap-3 [&>a]:rounded [&>a]:px-2 [&>a]:py-1 [&>a]:no-underline">
           <a
-            className="text-black bg-white border border-black"
+            className="border border-black bg-white text-black"
             href={payloadConfig.routes.admin}
             rel="noopener noreferrer"
             target="_blank"
@@ -39,7 +38,7 @@ export default async function HomePage() {
             Go to admin panel
           </a>
           <a
-            className="text-white bg-black border border-white"
+            className="border border-white bg-black text-white"
             href="https://payloadcms.com/docs"
             rel="noopener noreferrer"
             target="_blank"
@@ -50,7 +49,7 @@ export default async function HomePage() {
       </div>
       <div className="flex items-center gap-2 [&>p]:m-0">
         <p>Update this page by editing</p>
-        <a className="no-underline px-2 bg-gray-700 rounded" href={fileURL}>
+        <a className="rounded bg-gray-700 px-2 no-underline" href={fileURL}>
           <code>app/(frontend)/page.tsx</code>
         </a>
       </div>
